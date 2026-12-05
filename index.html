@@ -368,7 +368,8 @@
         max-height: 86vh;
       }
       .item-modal-stack.craft-mode-wide {
-        width: min(1120px, 96%);
+        width: min(1160px, 96%);
+        height: min(680px, 86vh);
       }
       .item-lower-row {
         display: flex;
@@ -390,10 +391,14 @@
       }
       .craft-side-card {
         flex: 1;
-        min-width: 270px;
-        max-width: 380px;
+        min-width: 340px;
+        max-width: 440px;
         min-height: 0;
         max-height: 100%;
+      }
+      #craft-side-body {
+        padding: 10px 14px;
+        scrollbar-gutter: stable;
       }
       .craft-side-card.hidden {
         display: none;
@@ -455,22 +460,28 @@
         padding: 4px 2px;
       }
       .equip-stat-list {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px 6px;
         font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 12px;
+        font-size: 11.5px;
       }
       .equip-stat-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 3px 8px;
+        padding: 3px 7px;
         border-radius: 5px;
         background: rgba(255, 255, 255, 0.02);
         border: 1px solid rgba(46, 52, 78, 0.55);
-        gap: 8px;
+        gap: 6px;
+        min-width: 0;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
         color: var(--text-muted);
+      }
+      .equip-stat-row.full-width {
+        grid-column: 1 / -1;
       }
       .equip-stat-row.stat-up {
         background: rgba(16, 185, 129, 0.14);
@@ -495,6 +506,10 @@
       }
       .equip-stat-value {
         text-align: right;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
       }
       #item-desc-body {
         padding: 12px 16px;
@@ -538,6 +553,7 @@
         display: flex;
         flex-direction: column;
         gap: 6px;
+        scrollbar-gutter: stable;
         font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }
       .item-modal-tabs {
@@ -742,6 +758,40 @@
         background: rgba(239, 68, 68, 0.1);
         border: 1px solid rgba(248, 113, 113, 0.45);
       }
+      .gameover-score-banner.secret-victory {
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.14));
+        border-color: rgba(103, 232, 249, 0.65);
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+      }
+      .gameover-score-banner.secret-victory .gameover-score-label {
+        color: #7dd3fc;
+      }
+      #gameover-modal-title.secret-victory {
+        color: #7dd3fc;
+        text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      }
+      .gameover-secret-cameo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .gameover-secret-sprite {
+        width: 32px;
+        height: 32px;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+      .gameover-secret-emblem {
+        width: 44px;
+        height: 44px;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        border-radius: 6px;
+        border: 1px solid rgba(125, 211, 252, 0.75);
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+      }
       .gameover-score-label {
         font-size: 12.5px;
         font-weight: 600;
@@ -875,6 +925,53 @@
         font-size: 13px;
         color: var(--text-muted);
         letter-spacing: 0.04em;
+      }
+      #title-screen-trophies {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      #title-screen-trophies.hidden {
+        display: none;
+      }
+      .title-trophy-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px 5px 8px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(14, 116, 144, 0.32), rgba(76, 29, 149, 0.28));
+        border: 1px solid rgba(103, 232, 249, 0.55);
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+        color: #e0f2fe;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .title-trophy-sprites {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+      }
+      .title-trophy-sprite {
+        width: 20px;
+        height: 20px;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+      .title-trophy-emblem {
+        width: 24px;
+        height: 24px;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        border-radius: 4px;
+        border: 1px solid rgba(125, 211, 252, 0.7);
+      }
+      .title-trophy-label {
+        color: #bae6fd;
       }
       #title-screen-menu {
         width: 100%;
@@ -1373,7 +1470,7 @@
         color: #ffffff;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-DmXJZqXt.js"></script>
+    <script type="module" crossorigin src="./assets/index-CWl72I9f.js"></script>
   </head>
   <body>
     <header>
@@ -1546,6 +1643,7 @@
           <div class="title-brand-group">
             <h1 id="title-screen-heading">BioHoward</h1>
             <p id="title-screen-tagline">Tactical Roguelike Dungeon Crawler</p>
+            <div id="title-screen-trophies" class="hidden"></div>
           </div>
           <div id="title-screen-menu"></div>
           <p id="title-screen-hint">↑/↓ to Select · Enter or Click to Confirm</p>
