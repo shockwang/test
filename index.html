@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>BioHoward</title>
     <style>
       :root {
@@ -27,7 +27,9 @@
         display: flex;
         flex-direction: column;
         height: 100vh;
+        height: 100dvh;
         overflow: hidden;
+        touch-action: manipulation;
       }
       header {
         display: flex;
@@ -467,14 +469,40 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 10px;
         padding: 12px 18px;
         background: var(--bg-panel);
         border-bottom: 1px solid var(--border-color);
+      }
+      .modal-header-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .modal-close-btn {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-muted);
+        border: 1px solid rgba(59, 67, 99, 0.85);
+        border-radius: 5px;
+        padding: 3px 9px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      }
+      .modal-close-btn:hover {
+        background: rgba(106, 169, 255, 0.18);
+        border-color: var(--accent);
+        color: #ffffff;
       }
       .modal-title {
         font-size: 15px;
         font-weight: 600;
         color: var(--accent);
+        min-width: 0;
       }
       .modal-subtitle {
         font-size: 12px;
@@ -1808,14 +1836,435 @@
         border-color: var(--accent);
         color: #ffffff;
       }
+
+      /* =====================================================================
+         Mobile & Touch-Friendly UI ('body.mobile-ui' + narrow RWD)
+         ===================================================================== */
+      .item-desc-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .item-desc-confirm-btn {
+        padding: 5px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(52, 211, 153, 0.8);
+        background: rgba(16, 185, 129, 0.24);
+        color: #d1fae5;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .item-desc-confirm-btn:hover:not(:disabled) {
+        background: rgba(16, 185, 129, 0.36);
+      }
+      .item-desc-confirm-btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+      .item-desc-secondary-btn {
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(106, 169, 255, 0.55);
+        background: rgba(106, 169, 255, 0.14);
+        color: #dbeafe;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .item-desc-secondary-btn:hover {
+        background: rgba(106, 169, 255, 0.26);
+      }
+      .item-desc-secondary-btn.active {
+        border-color: var(--accent-gold);
+        background: rgba(245, 158, 11, 0.22);
+        color: #fef08a;
+      }
+      .skill-hotkey-picker {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        padding-top: 6px;
+        margin-top: 2px;
+        border-top: 1px solid rgba(46, 52, 78, 0.8);
+      }
+      .skill-hotkey-slot-btn {
+        min-width: 30px;
+        height: 30px;
+        padding: 0 7px;
+        border-radius: 6px;
+        border: 1px solid rgba(59, 67, 99, 0.85);
+        background: #1a1f30;
+        color: var(--text-primary);
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .skill-hotkey-slot-btn.bound {
+        background: var(--accent-gold);
+        border-color: #fde68a;
+        color: #0f111a;
+      }
+      .skill-hotkey-slot-btn.clear-btn {
+        font-family: inherit;
+        font-size: 11.5px;
+        color: #fca5a5;
+        border-color: rgba(248, 113, 113, 0.45);
+      }
+      #mobile-target-banner {
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        background: rgba(15, 19, 32, 0.94);
+        border: 1px solid rgba(251, 191, 36, 0.8);
+        color: #fef08a;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        max-width: calc(100% - 20px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      }
+      #mobile-action-bar {
+        display: none;
+        background: #141724;
+        border-top: 1px solid var(--border-color);
+        padding: 6px 8px;
+        flex-direction: column;
+        gap: 6px;
+        flex-shrink: 0;
+        user-select: none;
+      }
+      body.mobile-ui:not(.title-mode) #mobile-action-bar {
+        display: flex;
+      }
+      .mobile-action-primary {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .mobile-touch-btn {
+        min-height: 44px;
+        border-radius: 8px;
+        border: 1px solid #2e344e;
+        background: #1f2437;
+        color: #e6e9f4;
+        font-size: 11.5px;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        cursor: pointer;
+        padding: 3px 2px;
+        line-height: 1.1;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-touch-btn .mobile-btn-ico {
+        font-size: 15px;
+        line-height: 1;
+      }
+      .mobile-touch-btn:active {
+        transform: scale(0.96);
+      }
+      .mobile-touch-btn.btn-menu {
+        background: rgba(106, 169, 255, 0.16);
+        border-color: rgba(106, 169, 255, 0.65);
+        color: #dbeafe;
+      }
+      .mobile-touch-btn.btn-cancel {
+        background: rgba(239, 68, 68, 0.24);
+        border-color: rgba(248, 113, 113, 0.85);
+        color: #fecaca;
+      }
+      .mobile-touch-btn.btn-confirm {
+        background: rgba(16, 185, 129, 0.25);
+        border-color: rgba(52, 211, 153, 0.85);
+        color: #d1fae5;
+      }
+      .mobile-touch-btn.btn-context {
+        background: rgba(245, 158, 11, 0.2);
+        border-color: rgba(251, 191, 36, 0.72);
+        color: #fef3c7;
+      }
+      .mobile-touch-btn.btn-active {
+        background: rgba(245, 158, 11, 0.28);
+        border-color: #fbbf24;
+        color: #fef08a;
+        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45);
+      }
+      .mobile-action-secondary {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 1px;
+      }
+      .mobile-action-secondary::-webkit-scrollbar {
+        display: none;
+      }
+      .mobile-chip-btn {
+        flex-shrink: 0;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid #303754;
+        background: #1a1e30;
+        color: #cbd5e1;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-chip-btn:active {
+        transform: scale(0.96);
+        border-color: var(--accent);
+      }
+      .mobile-chip-btn.has-count {
+        border-color: rgba(106, 169, 255, 0.5);
+        color: #e6e9f4;
+      }
+      .mobile-minimap-toggle-wrap {
+        display: none;
+      }
+      .minimap-drawer-close-btn {
+        display: none;
+        background: transparent;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        border-radius: 4px;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 700;
+        width: 20px;
+        height: 18px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        flex-shrink: 0;
+      }
+      .minimap-drawer-hint {
+        display: none;
+        font-size: 10.5px;
+        color: var(--text-muted);
+        text-align: center;
+      }
+      .minimap-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      /* Mobile UI Header, Footer, & Modal Touch Sizing */
+      body.mobile-ui header {
+        padding: 5px 8px;
+        gap: 6px;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+      }
+      body.mobile-ui .stats-group {
+        flex: 1;
+        min-width: 0;
+        gap: 3px;
+      }
+      body.mobile-ui .stats-primary-row {
+        gap: 6px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      body.mobile-ui #character-name {
+        font-size: 12px;
+        padding: 1px 6px;
+      }
+      body.mobile-ui .difficulty-badge {
+        font-size: 10px;
+        padding: 1px 6px;
+      }
+      body.mobile-ui #status-summary {
+        font-size: 11px;
+        line-height: 1.3;
+        width: 100%;
+        white-space: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      body.mobile-ui #status-summary::-webkit-scrollbar {
+        display: none;
+      }
+      body.mobile-ui #special-effects-row {
+        min-height: 17px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        scrollbar-width: none;
+      }
+      body.mobile-ui #special-effects-row::-webkit-scrollbar {
+        display: none;
+      }
+      body.mobile-ui #hotkeys-row {
+        height: 26px;
+        min-height: 26px;
+        max-height: 26px;
+        width: 100%;
+      }
+      body.mobile-ui .hotkey-pill {
+        height: 24px;
+        padding: 0 9px;
+        font-size: 11.5px;
+      }
+      body.mobile-ui .controls-bar {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      body.mobile-ui #game-canvas {
+        border: none;
+      }
+      body.mobile-ui footer#bottom-log-tab {
+        height: 108px;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      body.mobile-ui .bottom-log-pane {
+        padding: 5px 10px 6px;
+        cursor: pointer;
+      }
+      body.mobile-ui .bottom-minimap-pane {
+        width: 196px;
+        padding: 5px 8px 6px;
+      }
+      body.mobile-ui .modal-overlay {
+        padding: 10px;
+      }
+      body.mobile-ui .modal-card {
+        width: min(860px, 96vw);
+        max-height: 88dvh;
+      }
+      body.mobile-ui .modal-header {
+        padding: 10px 12px;
+      }
+      body.mobile-ui .modal-subtitle {
+        display: none;
+      }
+      body.mobile-ui .modal-close-btn {
+        padding: 5px 11px;
+        font-size: 12.5px;
+        color: #e6e9f4;
+        background: rgba(106, 169, 255, 0.14);
+        border-color: rgba(106, 169, 255, 0.5);
+      }
+      body.mobile-ui .item-modal-row,
+      body.mobile-ui .action-modal-row {
+        min-height: 42px;
+        padding: 8px 10px;
+      }
+      body.mobile-ui .item-modal-stack {
+        width: min(880px, 96vw);
+        max-height: 90dvh;
+      }
+      body.mobile-ui .item-modal-stack.craft-mode-wide {
+        width: min(1160px, 96vw);
+        height: min(680px, 90dvh);
+      }
+      body.mobile-ui .dialog-btn {
+        min-height: 38px;
+        padding: 8px 14px;
+      }
+
+      /* Option 1 Portrait Mobile Footer: Compact 3-line Log + Toggleable Floating Minimap Drawer */
+      @media (max-width: 680px) {
+        body.mobile-ui footer#bottom-log-tab {
+          height: calc(74px + env(safe-area-inset-bottom, 0px));
+        }
+        body.mobile-ui .bottom-log-pane .log-tab-header {
+          display: none;
+        }
+        body.mobile-ui #message-log {
+          font-size: 11px;
+          line-height: 15px;
+        }
+        body.mobile-ui .mobile-minimap-toggle-wrap {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 70px;
+          flex-shrink: 0;
+          padding: 6px 6px 6px 2px;
+          border-left: 1px solid var(--border-color);
+        }
+        body.mobile-ui .mobile-minimap-toggle-wrap .mobile-touch-btn {
+          width: 100%;
+          min-height: 54px;
+        }
+        body.mobile-ui .bottom-minimap-pane {
+          display: none;
+        }
+        body.mobile-ui .bottom-minimap-pane.mobile-minimap-open {
+          display: flex;
+          position: fixed;
+          right: 10px;
+          bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+          width: min(230px, calc(100vw - 20px));
+          height: 204px;
+          border: 1px solid rgba(106, 169, 255, 0.72);
+          border-radius: 10px;
+          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.84);
+          z-index: 70;
+          padding: 8px;
+          background: rgba(17, 20, 32, 0.97);
+        }
+        body.mobile-ui .bottom-minimap-pane.mobile-minimap-open .minimap-drawer-close-btn {
+          display: inline-flex;
+        }
+        body.mobile-ui .bottom-minimap-pane.mobile-minimap-open .minimap-drawer-hint {
+          display: block;
+        }
+        body.mobile-ui #minimap-legend-popover {
+          right: 0;
+          bottom: 210px;
+          width: min(296px, calc(100vw - 20px));
+        }
+        #item-modal-body.two-col-grid,
+        #action-modal-body {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 780px) {
+        .item-lower-row {
+          flex-direction: column;
+        }
+        .craft-side-card {
+          min-width: 0;
+          max-width: none;
+          max-height: 36dvh;
+        }
+        .item-modal-stack.craft-mode-wide {
+          height: 90dvh;
+        }
+      }
     </style>
-    <script type="module" crossorigin src="./assets/index-CElFxfh3.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/core-domain-B9zknKZw.js">
-    <link rel="modulepreload" crossorigin href="./assets/i18n-DUHd7WWq.js">
-    <link rel="modulepreload" crossorigin href="./assets/world-systems-B5PHag85.js">
-    <link rel="modulepreload" crossorigin href="./assets/game-world-BMvX2lvo.js">
-    <link rel="modulepreload" crossorigin href="./assets/sprites-BAy_dQyz.js">
-    <link rel="modulepreload" crossorigin href="./assets/ui-render-BU6HsTqa.js">
+    <script type="module" crossorigin src="./assets/index-BgWcCtrf.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/core-domain-HwZUBccW.js">
+    <link rel="modulepreload" crossorigin href="./assets/i18n-B9algUR-.js">
+    <link rel="modulepreload" crossorigin href="./assets/world-systems-CRMMl3Ek.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-world-DDGIeNCM.js">
+    <link rel="modulepreload" crossorigin href="./assets/sprites-DrXrlHS3.js">
+    <link rel="modulepreload" crossorigin href="./assets/ui-render-CnLprBwX.js">
   </head>
   <body>
     <header>
@@ -1831,6 +2280,7 @@
       <div class="controls-bar" id="hud-controls"></div>
     </header>
     <main>
+      <div id="mobile-target-banner" class="hidden" role="status" aria-live="polite"></div>
       <canvas id="game-canvas" width="800" height="600"></canvas>
 
       <!-- Slim Non-Blocking Tutorial Objective Bar -->
@@ -1865,7 +2315,10 @@
         <div class="modal-card">
           <div class="modal-header">
             <span id="log-modal-title" class="modal-title">Log History (Only keeps the latest 500 logs)</span>
-            <span id="log-modal-subtitle" class="modal-subtitle">Scroll: ↑/↓ (Slow) · PageUp/PageDown (Page) · Mouse Wheel | Close: Esc</span>
+            <div class="modal-header-right">
+              <span id="log-modal-subtitle" class="modal-subtitle">Scroll: ↑/↓ (Slow) · PageUp/PageDown (Page) · Mouse Wheel | Close: Esc</span>
+              <button type="button" class="modal-close-btn" data-modal-close>✕ Close</button>
+            </div>
           </div>
           <div id="log-modal-body" class="modal-body" tabindex="-1"></div>
         </div>
@@ -1876,7 +2329,10 @@
         <div class="modal-card">
           <div class="modal-header">
             <span id="help-modal-title" class="modal-title">Controls &amp; Shortcuts</span>
-            <span id="help-modal-subtitle" class="modal-subtitle">Close: Esc</span>
+            <div class="modal-header-right">
+              <span id="help-modal-subtitle" class="modal-subtitle">Close: Esc</span>
+              <button type="button" class="modal-close-btn" data-modal-close>✕ Close</button>
+            </div>
           </div>
           <div id="help-modal-body" class="modal-body">
             <table class="controls-table">
@@ -1898,7 +2354,10 @@
             <div id="item-list-box" class="modal-card item-list-card">
               <div class="modal-header">
                 <span id="item-modal-title" class="modal-title">Inventory</span>
-                <span id="item-modal-subtitle" class="modal-subtitle">Close: Esc</span>
+                <div class="modal-header-right">
+                  <span id="item-modal-subtitle" class="modal-subtitle">Close: Esc</span>
+                  <button type="button" id="item-modal-close-btn" class="modal-close-btn" data-modal-close>✕ Close</button>
+                </div>
               </div>
               <div id="item-modal-tabs" class="item-modal-tabs hidden"></div>
               <div id="item-modal-body" class="modal-body" tabindex="-1"></div>
@@ -1918,7 +2377,10 @@
         <div class="modal-card">
           <div class="modal-header">
             <span id="config-modal-title" class="modal-title">Configuration</span>
-            <span id="config-modal-subtitle" class="modal-subtitle">Close: Esc</span>
+            <div class="modal-header-right">
+              <span id="config-modal-subtitle" class="modal-subtitle">Close: Esc</span>
+              <button type="button" class="modal-close-btn" data-modal-close>✕ Close</button>
+            </div>
           </div>
           <div id="config-modal-body" class="modal-body" tabindex="-1"></div>
         </div>
@@ -1929,7 +2391,10 @@
         <div class="modal-card">
           <div class="modal-header">
             <span id="action-modal-title" class="modal-title">Actions</span>
-            <span id="action-modal-subtitle" class="modal-subtitle">Close: Esc / Right-Click</span>
+            <div class="modal-header-right">
+              <span id="action-modal-subtitle" class="modal-subtitle">Close: Esc / Right-Click</span>
+              <button type="button" class="modal-close-btn" data-modal-close>✕ Close</button>
+            </div>
           </div>
           <div id="action-modal-body" class="modal-body" tabindex="-1"></div>
         </div>
@@ -1940,7 +2405,10 @@
         <div class="modal-card gameover-card">
           <div class="modal-header">
             <span id="gameover-modal-title" class="modal-title">GAME OVER</span>
-            <span id="gameover-modal-subtitle" class="modal-subtitle">Press Esc to return to the Title Screen</span>
+            <div class="modal-header-right">
+              <span id="gameover-modal-subtitle" class="modal-subtitle">Press Esc to return to the Title Screen</span>
+              <button type="button" class="modal-close-btn" data-modal-close>✕ Close</button>
+            </div>
           </div>
           <div id="gameover-modal-body" class="modal-body" tabindex="-1"></div>
         </div>
@@ -1951,7 +2419,10 @@
         <div class="modal-card save-confirm-card">
           <div class="modal-header">
             <span id="save-confirm-title" class="modal-title">Save Game</span>
-            <span id="save-confirm-subtitle" class="modal-subtitle">Confirm: Y / Enter | Cancel: N / Esc</span>
+            <div class="modal-header-right">
+              <span id="save-confirm-subtitle" class="modal-subtitle">Confirm: Y / Enter | Cancel: N / Esc</span>
+              <button type="button" class="modal-close-btn" data-modal-close>✕ Close</button>
+            </div>
           </div>
           <div id="save-confirm-body" class="modal-body" tabindex="-1"></div>
         </div>
@@ -1962,7 +2433,10 @@
         <div class="modal-card">
           <div class="modal-header">
             <span id="savelist-modal-title" class="modal-title">Load Game</span>
-            <span id="savelist-modal-subtitle" class="modal-subtitle">Back: Esc / Right-Click</span>
+            <div class="modal-header-right">
+              <span id="savelist-modal-subtitle" class="modal-subtitle">Back: Esc / Right-Click</span>
+              <button type="button" class="modal-close-btn" data-modal-close>← Back</button>
+            </div>
           </div>
           <div id="savelist-modal-body" class="modal-body" tabindex="-1"></div>
         </div>
@@ -1973,7 +2447,10 @@
         <div class="modal-card difficulty-modal-card">
           <div class="modal-header">
             <span id="difficulty-modal-title" class="modal-title">Select Difficulty</span>
-            <span id="difficulty-modal-subtitle" class="modal-subtitle">Select: ↑/↓ or Click · Start: Enter / Start Button | Back: Esc / Right-Click</span>
+            <div class="modal-header-right">
+              <span id="difficulty-modal-subtitle" class="modal-subtitle">Select: ↑/↓ or Click · Start: Enter / Start Button | Back: Esc / Right-Click</span>
+              <button type="button" class="modal-close-btn" data-modal-close>← Back</button>
+            </div>
           </div>
           <div class="difficulty-split-body">
             <div id="difficulty-list-pane" role="listbox" aria-label="Difficulty List"></div>
@@ -1993,24 +2470,54 @@
           <div id="title-screen-menu"></div>
           <p id="title-screen-hint">↑/↓ to Select · Enter or Click to Confirm</p>
         </div>
-        <div id="title-screen-version" aria-label="Game Version">v0.4.1</div>
+        <div id="title-screen-version" aria-label="Game Version">v0.4.2</div>
       </div>
     </main>
+    <!-- Thumb-Friendly Touch Action Bar (Visible in Mobile UI Mode during Gameplay) -->
+    <section id="mobile-action-bar" aria-label="Touch Controls">
+      <div class="mobile-action-primary">
+        <button id="mobile-btn-menu-cancel" type="button" class="mobile-touch-btn btn-menu">
+          <span class="mobile-btn-ico">☰</span><span class="mobile-btn-lbl">Menu</span>
+        </button>
+        <button id="mobile-btn-context" type="button" class="mobile-touch-btn">
+          <span class="mobile-btn-ico">⏳</span><span class="mobile-btn-lbl">Wait 1t</span>
+        </button>
+        <button id="mobile-btn-dash" type="button" class="mobile-touch-btn">
+          <span class="mobile-btn-ico">⚡</span><span class="mobile-btn-lbl">Dash</span>
+        </button>
+        <button id="mobile-btn-rest" type="button" class="mobile-touch-btn">
+          <span class="mobile-btn-ico">💤</span><span class="mobile-btn-lbl">Rest 10t</span>
+        </button>
+        <button id="mobile-btn-search" type="button" class="mobile-touch-btn">
+          <span class="mobile-btn-ico">🔍</span><span class="mobile-btn-lbl">Search</span>
+        </button>
+      </div>
+      <div id="mobile-action-chips" class="mobile-action-secondary"></div>
+    </section>
     <footer id="bottom-log-tab">
-      <div class="bottom-log-pane">
+      <div class="bottom-log-pane" id="bottom-log-pane">
         <div class="log-tab-header">
           <span id="bottom-log-title">Log</span>
         </div>
         <div id="message-log"></div>
       </div>
-      <div class="bottom-minimap-pane">
+      <div class="mobile-minimap-toggle-wrap" id="mobile-minimap-toggle-wrap">
+        <button id="mobile-minimap-toggle-btn" type="button" class="mobile-touch-btn" aria-label="Minimap">
+          <span class="mobile-btn-ico">🗺</span><span class="mobile-btn-lbl" id="mobile-minimap-toggle-lbl">Map</span>
+        </button>
+      </div>
+      <div class="bottom-minimap-pane" id="bottom-minimap-pane">
         <div class="log-tab-header">
           <span id="minimap-title">Minimap</span>
-          <button id="minimap-legend-btn" type="button" title="Minimap Legend" aria-label="Minimap Legend">?</button>
+          <div class="minimap-header-actions">
+            <button id="minimap-legend-btn" type="button" title="Minimap Legend" aria-label="Minimap Legend">?</button>
+            <button id="minimap-drawer-close-btn" class="minimap-drawer-close-btn" type="button" aria-label="Close">✕</button>
+          </div>
         </div>
         <div class="minimap-canvas-wrap">
           <canvas id="minimap-canvas" width="196" height="140"></canvas>
         </div>
+        <div id="minimap-drawer-hint" class="minimap-drawer-hint">Tap explored floor to auto-travel</div>
         <div id="minimap-legend-popover" class="hidden" role="dialog" aria-labelledby="minimap-legend-title">
           <div class="minimap-legend-header">
             <span id="minimap-legend-title">Minimap Legend</span>
