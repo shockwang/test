@@ -223,12 +223,21 @@
       footer#bottom-log-tab {
         background-color: var(--bg-panel);
         border-top: 1px solid var(--border-color);
-        padding: 6px 16px 8px;
+        padding: 0;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        height: 186px;
+        flex-shrink: 0;
+        position: relative;
+      }
+      .bottom-log-pane {
+        flex: 1;
+        min-width: 0;
+        padding: 6px 14px 8px 16px;
         display: flex;
         flex-direction: column;
         gap: 4px;
-        height: 186px;
-        flex-shrink: 0;
       }
       .log-tab-header {
         display: flex;
@@ -241,6 +250,150 @@
         color: var(--accent);
         border-bottom: 1px solid rgba(46, 52, 78, 0.6);
         padding-bottom: 3px;
+        min-height: 20px;
+        gap: 6px;
+      }
+      .bottom-minimap-pane {
+        width: 224px;
+        flex-shrink: 0;
+        border-left: 1px solid var(--border-color);
+        padding: 6px 12px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        position: relative;
+        background: #111420;
+      }
+      #minimap-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        flex: 1;
+        text-transform: none;
+        letter-spacing: 0.03em;
+      }
+      #minimap-title.hover-active {
+        color: #fde68a;
+      }
+      #minimap-legend-btn {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 1px solid rgba(106, 169, 255, 0.45);
+        background: rgba(106, 169, 255, 0.12);
+        color: #93c5fd;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        padding: 0;
+        transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      }
+      #minimap-legend-btn:hover,
+      #minimap-legend-btn.active {
+        background: rgba(106, 169, 255, 0.28);
+        border-color: #93c5fd;
+        color: #ffffff;
+      }
+      .minimap-canvas-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #090b11;
+        border: 1px solid rgba(46, 52, 78, 0.85);
+        border-radius: 4px;
+        overflow: hidden;
+        min-height: 0;
+      }
+      #minimap-canvas {
+        display: block;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        cursor: crosshair;
+        max-width: 100%;
+        max-height: 100%;
+      }
+      #minimap-legend-popover {
+        position: absolute;
+        right: 12px;
+        bottom: 182px;
+        width: 320px;
+        background: rgba(18, 22, 36, 0.97);
+        border: 1px solid rgba(106, 169, 255, 0.5);
+        border-radius: 8px;
+        padding: 10px 12px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+        z-index: 80;
+        color: var(--text-primary);
+        font-size: 12px;
+      }
+      #minimap-legend-popover.hidden {
+        display: none;
+      }
+      .minimap-legend-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid rgba(46, 52, 78, 0.75);
+      }
+      #minimap-legend-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #93c5fd;
+      }
+      #minimap-legend-close-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 12px;
+        cursor: pointer;
+        padding: 0 2px;
+        line-height: 1;
+      }
+      #minimap-legend-close-btn:hover {
+        color: #ffffff;
+      }
+      #minimap-legend-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 12px;
+        font-size: 11.5px;
+      }
+      .minimap-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .minimap-legend-swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .minimap-legend-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      @media (max-width: 680px) {
+        .bottom-minimap-pane {
+          width: 172px;
+          padding: 6px 8px 8px;
+        }
+        #minimap-legend-popover {
+          width: min(300px, calc(100vw - 24px));
+        }
       }
       #message-log {
         flex: 1;
@@ -1656,13 +1809,13 @@
         color: #ffffff;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CUBDb3eu.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/core-domain-Cm_yI6pS.js">
-    <link rel="modulepreload" crossorigin href="./assets/i18n-D3luOvHQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/world-systems-BJZ8tk4w.js">
-    <link rel="modulepreload" crossorigin href="./assets/game-world-BDlWcvpU.js">
-    <link rel="modulepreload" crossorigin href="./assets/sprites-B7Ge648_.js">
-    <link rel="modulepreload" crossorigin href="./assets/ui-render-oYYbwHvJ.js">
+    <script type="module" crossorigin src="./assets/index-CElFxfh3.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/core-domain-B9zknKZw.js">
+    <link rel="modulepreload" crossorigin href="./assets/i18n-DUHd7WWq.js">
+    <link rel="modulepreload" crossorigin href="./assets/world-systems-B5PHag85.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-world-BMvX2lvo.js">
+    <link rel="modulepreload" crossorigin href="./assets/sprites-BAy_dQyz.js">
+    <link rel="modulepreload" crossorigin href="./assets/ui-render-BU6HsTqa.js">
   </head>
   <body>
     <header>
@@ -1840,14 +1993,32 @@
           <div id="title-screen-menu"></div>
           <p id="title-screen-hint">↑/↓ to Select · Enter or Click to Confirm</p>
         </div>
-        <div id="title-screen-version" aria-label="Game Version">v0.4.0</div>
+        <div id="title-screen-version" aria-label="Game Version">v0.4.1</div>
       </div>
     </main>
     <footer id="bottom-log-tab">
-      <div class="log-tab-header">
-        <span id="bottom-log-title">Log</span>
+      <div class="bottom-log-pane">
+        <div class="log-tab-header">
+          <span id="bottom-log-title">Log</span>
+        </div>
+        <div id="message-log"></div>
       </div>
-      <div id="message-log"></div>
+      <div class="bottom-minimap-pane">
+        <div class="log-tab-header">
+          <span id="minimap-title">Minimap</span>
+          <button id="minimap-legend-btn" type="button" title="Minimap Legend" aria-label="Minimap Legend">?</button>
+        </div>
+        <div class="minimap-canvas-wrap">
+          <canvas id="minimap-canvas" width="196" height="140"></canvas>
+        </div>
+        <div id="minimap-legend-popover" class="hidden" role="dialog" aria-labelledby="minimap-legend-title">
+          <div class="minimap-legend-header">
+            <span id="minimap-legend-title">Minimap Legend</span>
+            <button id="minimap-legend-close-btn" type="button" aria-label="Close">✕</button>
+          </div>
+          <div id="minimap-legend-grid"></div>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
