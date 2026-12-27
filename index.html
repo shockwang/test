@@ -1173,6 +1173,19 @@
         color: var(--text-muted);
         text-align: center;
       }
+      #title-screen-version {
+        position: absolute;
+        right: 20px;
+        bottom: 16px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: rgba(148, 163, 184, 0.72);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+        pointer-events: none;
+        user-select: none;
+      }
       /* Difficulty Selection Split-Pane Modal ('New Game' -> '#difficulty-modal') */
       .difficulty-modal-card {
         width: min(840px, 94vw);
@@ -1412,6 +1425,17 @@
         font-weight: 500;
         color: var(--accent);
       }
+      .savelist-version-badge {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-muted);
+        background: rgba(148, 163, 184, 0.12);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        border-radius: 4px;
+        padding: 1px 6px;
+        letter-spacing: 0.02em;
+      }
       .savelist-row-meta {
         display: flex;
         align-items: center;
@@ -1632,13 +1656,13 @@
         color: #ffffff;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-C1EPDBAY.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/core-domain-5TxhQ10I.js">
-    <link rel="modulepreload" crossorigin href="./assets/i18n-BQtDTDCJ.js">
-    <link rel="modulepreload" crossorigin href="./assets/world-systems-CFVyy1Kw.js">
-    <link rel="modulepreload" crossorigin href="./assets/game-world-B0VfUrvj.js">
-    <link rel="modulepreload" crossorigin href="./assets/sprites-BVnnOFEK.js">
-    <link rel="modulepreload" crossorigin href="./assets/ui-render-Bl5UhJb7.js">
+    <script type="module" crossorigin src="./assets/index-CUBDb3eu.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/core-domain-Cm_yI6pS.js">
+    <link rel="modulepreload" crossorigin href="./assets/i18n-D3luOvHQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/world-systems-BJZ8tk4w.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-world-BDlWcvpU.js">
+    <link rel="modulepreload" crossorigin href="./assets/sprites-B7Ge648_.js">
+    <link rel="modulepreload" crossorigin href="./assets/ui-render-oYYbwHvJ.js">
   </head>
   <body>
     <header>
@@ -1816,6 +1840,7 @@
           <div id="title-screen-menu"></div>
           <p id="title-screen-hint">↑/↓ to Select · Enter or Click to Confirm</p>
         </div>
+        <div id="title-screen-version" aria-label="Game Version">v0.4.0</div>
       </div>
     </main>
     <footer id="bottom-log-tab">
