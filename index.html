@@ -2220,6 +2220,12 @@
         min-height: 42px;
         padding: 8px 10px;
       }
+      body.mobile-ui .action-modal-row .key-badge {
+        display: none;
+      }
+      body.mobile-ui .action-modal-context:empty {
+        display: none;
+      }
       body.mobile-ui .item-modal-stack {
         width: min(880px, 96vw);
         max-height: 90dvh;
@@ -2298,9 +2304,44 @@
           bottom: 210px;
           width: min(296px, calc(100vw - 20px));
         }
-        #item-modal-body.two-col-grid,
-        #action-modal-body {
+        #item-modal-body.two-col-grid {
           grid-template-columns: 1fr;
+        }
+        #action-modal-body {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 6px;
+        }
+        .action-modal-row {
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
+          gap: 2px;
+          padding: 8px 10px;
+          min-height: 44px;
+        }
+        .action-modal-main {
+          width: 100%;
+          min-width: 0;
+          flex-wrap: wrap;
+          gap: 4px 6px;
+        }
+        .action-modal-label {
+          font-size: 13px;
+          font-weight: 600;
+          line-height: 1.25;
+          min-width: 0;
+          word-break: break-word;
+        }
+        .action-modal-context {
+          font-size: 11px;
+          line-height: 1.2;
+          max-width: 100%;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .action-modal-context:empty {
+          display: none;
         }
       }
 
