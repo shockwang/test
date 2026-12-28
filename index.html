@@ -201,6 +201,21 @@
         color: #fca5a5;
         border: 1px solid rgba(248, 113, 113, 0.65);
       }
+      .effect-badge[data-effect-id="submerged"].effect-critical {
+        animation: drowningBadgePulse 0.78s ease-in-out infinite;
+      }
+      @keyframes drowningBadgePulse {
+        0%, 100% {
+          box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.15);
+          background: rgba(239, 68, 68, 0.22);
+          transform: scale(1);
+        }
+        50% {
+          box-shadow: 0 0 12px 1px rgba(248, 113, 113, 0.65);
+          background: rgba(239, 68, 68, 0.42);
+          transform: scale(1.04);
+        }
+      }
       .controls-bar {
         display: flex;
         align-items: center;
@@ -2303,13 +2318,13 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-ORom6G-H.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/core-domain-HwZUBccW.js">
-    <link rel="modulepreload" crossorigin href="./assets/i18n-B9algUR-.js">
-    <link rel="modulepreload" crossorigin href="./assets/world-systems-CRMMl3Ek.js">
-    <link rel="modulepreload" crossorigin href="./assets/game-world-DDGIeNCM.js">
-    <link rel="modulepreload" crossorigin href="./assets/sprites-DrXrlHS3.js">
-    <link rel="modulepreload" crossorigin href="./assets/ui-render-E6xtCDGJ.js">
+    <script type="module" crossorigin src="./assets/index-CR-DgHer.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/core-domain-Dswv6_dr.js">
+    <link rel="modulepreload" crossorigin href="./assets/i18n-Dvn0IwUU.js">
+    <link rel="modulepreload" crossorigin href="./assets/world-systems-DQiWRI5r.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-world-DZz4R-Tb.js">
+    <link rel="modulepreload" crossorigin href="./assets/sprites-DOUkopb9.js">
+    <link rel="modulepreload" crossorigin href="./assets/ui-render-ipu1jtBz.js">
   </head>
   <body>
     <header>
@@ -2515,7 +2530,7 @@
           <div id="title-screen-menu"></div>
           <p id="title-screen-hint">↑/↓ to Select · Enter or Click to Confirm</p>
         </div>
-        <div id="title-screen-version" aria-label="Game Version">v0.4.2</div>
+        <div id="title-screen-version" aria-label="Game Version">v0.4.3</div>
       </div>
     </main>
     <!-- Thumb-Friendly Touch Action Bar (Visible in Mobile UI Mode during Gameplay) -->
